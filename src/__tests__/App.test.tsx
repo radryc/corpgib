@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../App';
 
@@ -9,15 +9,33 @@ describe('App', () => {
     sessionStorage.clear();
   });
 
-  it('renders initial Q4 Product Delivery preset and Corporate BS meter', () => {
+  it('renders initial Q4 Product Delivery preset, Brutally Honest default intensity (3/5), and Corporate BS meter', () => {
     render(<App />);
 
     expect(screen.getByText(/SynergyTranslate/i)).toBeInTheDocument();
+    expect(screen.getByText(/Brutally Honest/i)).toBeInTheDocument();
+    expect(screen.getByText(/\(3\/5\)/)).toBeInTheDocument();
     expect(screen.getByText('94% — Hazard Level')).toBeInTheDocument();
     expect(screen.getByText(/"moving the needle"/)).toBeInTheDocument();
     expect(screen.getByTestId('provider-status-pill')).toHaveTextContent(
       'Configure AI Key'
     );
+  });
+
+  it('updates tone label across all 5 intensity levels', () => {
+    render(<App />);
+
+    const slider = screen.getByRole('slider', { name: /Tone Intensity/i });
+    expect(slider).toHaveAttribute('min', '1');
+    expect(slider).toHaveAttribute('max', '5');
+
+    fireEvent.change(slider, { target: { value: '1' } });
+    expect(screen.getByText(/Diplomatic Nudge/i)).toBeInTheDocument();
+    expect(screen.getByText(/\(1\/5\)/)).toBeInTheDocument();
+
+    fireEvent.change(slider, { target: { value: '5' } });
+    expect(screen.getByText(/Scorched-Earth HR Risk/i)).toBeInTheDocument();
+    expect(screen.getByText(/\(5\/5\)/)).toBeInTheDocument();
   });
 
   it('updates badges and tone labels when switching translation modes', async () => {
@@ -31,7 +49,9 @@ describe('App', () => {
 
     expect(screen.getByText('RAW THOUGHT / MESSAGE')).toBeInTheDocument();
     expect(screen.getByText('PASSIVE-AGGRESSIVE EXEC')).toBeInTheDocument();
-    expect(screen.getByText('Per My Last Email')).toBeInTheDocument();
+    expect(document.getElementById('toneLabel')).toHaveTextContent(
+      'Per My Last Email (3/5)'
+    );
   });
 
   it('opens AI Settings when Translate Now is clicked without a configured key', async () => {
@@ -84,5 +104,6 @@ describe('App', () => {
     ).toBeInTheDocument();
     expect(within(dialog).getByText(/api\.openai\.com/i)).toBeInTheDocument();
     expect(within(dialog).getByText(/api\.anthropic\.com/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/opencode\.ai/i)).toBeInTheDocument();
   });
 });

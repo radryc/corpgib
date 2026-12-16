@@ -25,7 +25,7 @@ function buildEnvKeys(): Record<ProviderId, string> {
       openai: '',
       anthropic: '',
       openrouter: '',
-      groq: '',
+      opencode: '',
       custom: '',
     };
   }
@@ -35,7 +35,7 @@ function buildEnvKeys(): Record<ProviderId, string> {
     openai: env.VITE_OPENAI_API_KEY?.trim() || '',
     anthropic: env.VITE_ANTHROPIC_API_KEY?.trim() || '',
     openrouter: env.VITE_OPENROUTER_API_KEY?.trim() || '',
-    groq: env.VITE_GROQ_API_KEY?.trim() || '',
+    opencode: env.VITE_OPENCODE_API_KEY?.trim() || '',
     custom: env.VITE_CUSTOM_API_KEY?.trim() || '',
   };
 }

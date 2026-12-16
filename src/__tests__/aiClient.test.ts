@@ -191,6 +191,51 @@ describe('aiClient', () => {
     expect((init.headers as Record<string, string>).Authorization).toBeUndefined();
   });
 
+  it('sends OpenCode Zen requests to https://opencode.ai/zen/v1/chat/completions without response_format', async () => {
+    const mockFetch = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          choices: [
+            {
+              message: {
+                content: JSON.stringify({
+                  translation: 'We need more money.',
+                  score: 84,
+                  verdict: '84% — Corporate Spin',
+                  triggers: ['bandwidth'],
+                }),
+              },
+            },
+          ],
+        }),
+        { status: 200 }
+      )
+    );
+    vi.stubGlobal('fetch', mockFetch);
+
+    const settings = getDefaultSettings();
+    settings.provider = 'opencode';
+    settings.models.opencode = 'big-pickle';
+    settings.apiKeys.opencode = 'zen-secret-key';
+
+    const res = await translateText(
+      'Bandwidth check',
+      'gibberish_to_blunt',
+      3,
+      settings
+    );
+
+    expect(res.translation).toBe('We need more money.');
+    const [url, init] = mockFetch.mock.calls[0];
+    expect(url).toBe('https://opencode.ai/zen/v1/chat/completions');
+    expect((init.headers as Record<string, string>).Authorization).toBe(
+      'Bearer zen-secret-key'
+    );
+    const body = JSON.parse(init.body as string);
+    expect(body.model).toBe('big-pickle');
+    expect(body.response_format).toBeUndefined();
+  });
+
   it('fails immediately without retrying on 401 authentication errors', async () => {
     const mockFetch = vi.fn().mockResolvedValue(
       new Response(

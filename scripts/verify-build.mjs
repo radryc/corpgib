@@ -28,7 +28,7 @@ const requiredCspSnippets = [
   'https://api.openai.com',
   'https://api.anthropic.com',
   'https://openrouter.ai',
-  'https://api.groq.com',
+  'https://opencode.ai',
 ];
 
 for (const snippet of requiredCspSnippets) {

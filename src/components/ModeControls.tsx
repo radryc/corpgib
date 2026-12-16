@@ -77,9 +77,10 @@ export const ModeControls: React.FC<ModeControlsProps> = ({
           </span>
           <span
             id="toneLabel"
-            className="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/70 px-2.5 py-0.5 rounded-md min-w-[145px] text-center"
+            className="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/70 px-2.5 py-0.5 rounded-md min-w-[180px] whitespace-nowrap text-center"
           >
-            {TONE_CONFIGS[mode][toneLevel]}
+            {TONE_CONFIGS[mode][toneLevel]}{' '}
+            <span className="opacity-65 font-mono">({toneLevel}/5)</span>
           </span>
         </div>
         <input
@@ -87,7 +88,7 @@ export const ModeControls: React.FC<ModeControlsProps> = ({
           id="toneSlider"
           aria-label="Tone Intensity"
           min={1}
-          max={3}
+          max={5}
           step={1}
           value={toneLevel}
           onChange={(e) =>

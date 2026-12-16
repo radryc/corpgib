@@ -29,7 +29,7 @@ const INITIAL_PRESET = PRESETS[0];
 
 export function App() {
   const [mode, setMode] = useState<TranslationMode>(INITIAL_PRESET.mode);
-  const [toneLevel, setToneLevel] = useState<ToneLevel>(2);
+  const [toneLevel, setToneLevel] = useState<ToneLevel>(3);
   const [activePresetId, setActivePresetId] = useState<string | null>(
     INITIAL_PRESET.id
   );

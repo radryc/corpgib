@@ -11,7 +11,7 @@ const ALLOWED_CONNECT_DOMAINS = [
   'api.openai.com (OpenAI)',
   'api.anthropic.com (Anthropic Claude)',
   'openrouter.ai (OpenRouter)',
-  'api.groq.com (Groq)',
+  'opencode.ai (OpenCode Zen)',
   'localhost / 127.0.0.1 (Local Ollama / LM Studio)',
 ];
 

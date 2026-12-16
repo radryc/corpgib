@@ -10,7 +10,7 @@ A modern React + TypeScript + Vite + Tailwind CSS application refactored from `c
   - `👔 Gibberish → 🪓 Blunt`: Decompresses corporate buzzwords into plain, brutally honest English.
   - `🪓 Blunt → 👔 Gibberish`: Transforms direct thoughts into polished executive buzzword salad.
   - `🙂 Passive-Aggressive Exec`: Converts raw frustration into smiling, "per my last email" corporate etiquette.
-- **Tone Intensity Slider (1–3)**: Adjusts output from *Politely Direct* to *Zero-Filter Savage* (and mode-specific equivalents).
+- **Tone Intensity Slider (1–5)**: Adjusts output across 5 levels from *Diplomatic Nudge* to *Scorched-Earth HR Risk* (defaulting to level 3: *Brutally Honest*, with mode-specific labels for all modes).
 - **Quick Scenarios**: 5 built-in corporate presets (Q4 Product Delivery, Friday Slack Ping, Do More With Less, "Per My Last Email", "Right-Sizing" Memo).
 - **BS / Bluntness Meter**: Displays a percentage score, humorous verdict, and flagged buzzword/phrase chips.
 - **Multi-Provider AI Settings Modal**:
@@ -26,7 +26,7 @@ A modern React + TypeScript + Vite + Tailwind CSS application refactored from `c
 | **OpenAI** | `gpt-4o-mini` | Chat Completions (`json_object` mode) |
 | **Anthropic Claude** | `claude-sonnet-4-20250514` | Messages API (`anthropic-dangerous-direct-browser-access`) |
 | **OpenRouter** | `google/gemini-2.5-flash` | OpenAI-compatible gateway |
-| **Groq** | `llama-3.3-70b-versatile` | Fast Llama / open-weight inference |
+| **OpenCode Zen** | `big-pickle` | Curated frontier & free models via `opencode.ai/zen/v1` |
 | **Custom / Local** | `llama3.2` | Any OpenAI-compatible URL (e.g., Ollama `http://localhost:11434/v1`) |
 
 ## Quickstart
@@ -49,7 +49,7 @@ npm run verify:security
 
 - **Zero-Backend Static Hosting**: Hosted purely as static files on GitHub Pages. Neither the host nor the repository owner proxies prompts or pays for user tokens.
 - **Zero Production Env-Key Leakage**: `VITE_*_API_KEY` env variables are only read in `import.meta.env.DEV` and never bundled into `dist/`.
-- **Strict Build-Time CSP**: `dist/index.html` enforces a Content Security Policy (`script-src 'self'`, `font-src 'self'`, `object-src 'none'`) that blocks outbound requests to any domain except the official AI provider APIs (`generativelanguage.googleapis.com`, `api.openai.com`, `api.anthropic.com`, `openrouter.ai`, `api.groq.com`) and `localhost` / `127.0.0.1`.
+- **Strict Build-Time CSP**: `dist/index.html` enforces a Content Security Policy (`script-src 'self'`, `font-src 'self'`, `object-src 'none'`) that blocks outbound requests to any domain except the official AI provider APIs (`generativelanguage.googleapis.com`, `api.openai.com`, `api.anthropic.com`, `openrouter.ai`, `opencode.ai`) and `localhost` / `127.0.0.1`.
 - **Self-Hosted Fonts & Zero Trackers**: Uses `@fontsource/inter` and `@fontsource/jetbrains-mono` with no external CDNs, analytics, or inline `<script>` tags.
 - **Ephemeral Keys by Default**: API keys default to `sessionStorage` (cleared when closing the tab) unless the user explicitly opts into `localStorage`.
 - **Automated Verification & Provenance**: Every CI build runs `npm run verify:security` ([scripts/verify-build.mjs](scripts/verify-build.mjs)) and generates signed GitHub Artifact Attestations (`actions/attest-build-provenance`).

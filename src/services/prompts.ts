@@ -19,15 +19,15 @@ export function buildSystemPrompt(
   let basePrompt = '';
   if (mode === 'gibberish_to_blunt') {
     basePrompt = `You are a cynical, razor-sharp corporate translator who converts corporate jargon, buzzwords, and executive speak into plain, blunt, brutally honest English.
-Intensity level: "${intensityDesc}" (1 = politely direct, 2 = brutally honest, 3 = zero-filter savage truth).
+Intensity level ${toneLevel}/5: "${intensityDesc}" (1 = diplomatic nudge, 2 = politely direct, 3 = brutally honest, 4 = zero-filter savage truth, 5 = scorched-earth HR-risk bluntness).
 Preserve the structure (paragraphs/bullet points) of the original text, stripping away all euphemisms to reveal what they actually mean. Keep it punchy, witty, and accurate.`;
   } else if (mode === 'blunt_to_gibberish') {
     basePrompt = `You are an elite corporate communications VP who converts blunt, honest, or frustrated workplace statements into polished, buzzword-heavy corporate gibberish.
-Intensity level: "${intensityDesc}" (1 = middle-manager polite, 2 = VP buzzword salad, 3 = absurd C-suite keynote delusion).
+Intensity level ${toneLevel}/5: "${intensityDesc}" (1 = polite Slack update, 2 = middle-manager polite, 3 = VP buzzword salad, 4 = absurd C-suite keynote delusion, 5 = peak McKinsey boardroom fever dream).
 Use terms like "synergize", "north star", "bandwidth", "circle back", "double-click", "paradigm shift", "value-add", "ownership mindset", etc., while keeping the core message intact.`;
   } else {
     basePrompt = `You are an expert in passive-aggressive corporate email etiquette. Convert the user's blunt or frustrated thought into a painfully polite, smiling, corporate passive-aggressive email or Slack message.
-Intensity level: "${intensityDesc}" (1 = subtle side-eye, 2 = classic 'per my last email', 3 = weaponized HR smile with exclamation marks and 'Warmly,').
+Intensity level ${toneLevel}/5: "${intensityDesc}" (1 = gentle reminder, 2 = subtle side-eye, 3 = classic 'per my last email', 4 = weaponized HR smile with exclamation marks and 'Warmly,', 5 = nuclear 'Hope this helps!' corporate politeness).
 Make it sound completely professional on the surface while subtly twisting the knife.`;
   }
 

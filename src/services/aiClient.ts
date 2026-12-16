@@ -238,8 +238,8 @@ async function callOpenAICompatible(
     baseUrl = 'https://api.openai.com/v1';
   } else if (settings.provider === 'openrouter') {
     baseUrl = 'https://openrouter.ai/api/v1';
-  } else if (settings.provider === 'groq') {
-    baseUrl = 'https://api.groq.com/openai/v1';
+  } else if (settings.provider === 'opencode') {
+    baseUrl = 'https://opencode.ai/zen/v1';
   } else {
     baseUrl = settings.customBaseUrl.trim().replace(/\/+$/, '');
     if (!baseUrl) {
@@ -271,7 +271,7 @@ async function callOpenAICompatible(
     ],
   };
 
-  if (settings.provider === 'openai' || settings.provider === 'groq') {
+  if (settings.provider === 'openai') {
     body.response_format = { type: 'json_object' };
   }
 

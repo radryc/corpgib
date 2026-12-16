@@ -103,19 +103,25 @@ export const PRESETS: Preset[] = [
 
 export const TONE_CONFIGS: Record<TranslationMode, Record<ToneLevel, string>> = {
   gibberish_to_blunt: {
-    1: 'Politely Direct',
-    2: 'Brutally Honest',
-    3: 'Zero-Filter Savage',
+    1: 'Diplomatic Nudge',
+    2: 'Politely Direct',
+    3: 'Brutally Honest',
+    4: 'Zero-Filter Savage',
+    5: 'Scorched-Earth HR Risk',
   },
   blunt_to_gibberish: {
-    1: 'Middle-Manager Polite',
-    2: 'VP Buzzword Salad',
-    3: 'C-Suite Keynote Delusion',
+    1: 'Polite Slack Update',
+    2: 'Middle-Manager Polite',
+    3: 'VP Buzzword Salad',
+    4: 'C-Suite Keynote Delusion',
+    5: 'McKinsey Boardroom Fever Dream',
   },
   passive_aggressive: {
-    1: 'Subtle Side-Eye',
-    2: 'Per My Last Email',
-    3: 'Weaponized HR Smile',
+    1: 'Gentle Reminder',
+    2: 'Subtle Side-Eye',
+    3: 'Per My Last Email',
+    4: 'Weaponized HR Smile',
+    5: 'Nuclear "Hope This Helps!"',
   },
 };
 

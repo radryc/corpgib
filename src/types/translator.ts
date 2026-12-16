@@ -3,7 +3,7 @@ export type TranslationMode =
   | 'blunt_to_gibberish'
   | 'passive_aggressive';
 
-export type ToneLevel = 1 | 2 | 3;
+export type ToneLevel = 1 | 2 | 3 | 4 | 5;
 
 export interface Preset {
   id: string;
@@ -29,7 +29,7 @@ export type ProviderId =
   | 'openai'
   | 'anthropic'
   | 'openrouter'
-  | 'groq'
+  | 'opencode'
   | 'custom';
 
 export interface ProviderModelOption {
