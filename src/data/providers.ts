@@ -14,6 +14,7 @@ export const PROVIDERS: Record<ProviderId, ProviderDefinition> = {
       { id: 'gemini-3-flash-preview', label: 'Gemini 3 Flash Preview' },
     ],
     requiresApiKey: true,
+    recommended: true,
     keyPlaceholder: 'AIza...',
     docsUrl: 'https://aistudio.google.com/apikey',
     envKeyName: 'VITE_GEMINI_API_KEY',

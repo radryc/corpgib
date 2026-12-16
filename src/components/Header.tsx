@@ -39,7 +39,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </sup>
               </span>
               <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">
-                NoBS.ai v2.4
+                NoBS v0.01
               </span>
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">

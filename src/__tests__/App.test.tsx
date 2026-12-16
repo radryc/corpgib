@@ -13,6 +13,7 @@ describe('App', () => {
     render(<App />);
 
     expect(screen.getByText(/SynergyTranslate/i)).toBeInTheDocument();
+    expect(screen.getByText('NoBS v0.01')).toBeInTheDocument();
     expect(document.getElementById('inputBadge')).toHaveTextContent(
       'BLUNT ENGLISH'
     );
@@ -90,6 +91,11 @@ describe('App', () => {
     const dialog = screen.getByRole('dialog', {
       name: /AI Provider & API Key Settings/i,
     });
+
+    const geminiBtn = within(dialog).getByRole('button', {
+      name: /Google Gemini/i,
+    });
+    expect(within(geminiBtn).getByText('Recommended')).toBeInTheDocument();
 
     await user.click(within(dialog).getByRole('button', { name: /^OpenAI\b/i }));
     const keyInput = within(dialog).getByLabelText(/OpenAI API Key/i);

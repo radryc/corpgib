@@ -187,14 +187,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       >
                         {provider.name}
                       </span>
-                      {hasKey && (
-                        <span
-                          title="API key saved for this provider"
-                          className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
-                        >
-                          Key set
-                        </span>
-                      )}
+                      <div className="flex items-center gap-1 shrink-0">
+                        {provider.recommended && (
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/70 dark:text-indigo-300">
+                            Recommended
+                          </span>
+                        )}
+                        {hasKey && (
+                          <span
+                            title="API key saved for this provider"
+                            className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
+                          >
+                            Key set
+                          </span>
+                        )}
+                      </div>
                     </div>
                     <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2">
                       {provider.description}

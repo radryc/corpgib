@@ -46,6 +46,7 @@ export interface ProviderDefinition {
   defaultModel: string;
   models: ProviderModelOption[];
   requiresApiKey: boolean;
+  recommended?: boolean;
   supportsCustomBaseUrl?: boolean;
   defaultBaseUrl?: string;
   keyPlaceholder: string;
