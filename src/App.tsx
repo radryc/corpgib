@@ -197,17 +197,6 @@ export function App() {
     }
   };
 
-  const handleBounceBack = () => {
-    const currentOut = outputText.trim();
-    if (!currentOut) {
-      showToast('Nothing to bounce back yet!', 'info');
-      return;
-    }
-    setInputText(currentOut);
-    setActivePresetId(null);
-    showToast('Output moved to input box!');
-  };
-
   const handleCopyOutput = async () => {
     const text = outputText.trim();
     if (!text) {
@@ -290,7 +279,6 @@ export function App() {
           onTranslate={handleTranslate}
           onCancelTranslate={handleCancelTranslate}
           onSwap={handleSwap}
-          onBounceBack={handleBounceBack}
           onCopyOutput={() => {
             void handleCopyOutput();
           }}

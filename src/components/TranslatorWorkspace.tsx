@@ -1,7 +1,6 @@
 import React, { useRef, useState } from 'react';
 import type { TranslationMode } from '../types/translator';
 import {
-  BounceBackIcon,
   CopyIcon,
   LightningIcon,
   SwapArrowsIcon,
@@ -30,7 +29,6 @@ interface TranslatorWorkspaceProps {
   onTranslate: () => void;
   onCancelTranslate: () => void;
   onSwap: () => void;
-  onBounceBack: () => void;
   onCopyOutput: () => void;
   onOpenSettings: () => void;
 }
@@ -91,7 +89,6 @@ export const TranslatorWorkspace: React.FC<TranslatorWorkspaceProps> = ({
   onTranslate,
   onCancelTranslate,
   onSwap,
-  onBounceBack,
   onCopyOutput,
   onOpenSettings,
 }) => {
@@ -222,15 +219,6 @@ export const TranslatorWorkspace: React.FC<TranslatorWorkspaceProps> = ({
             </span>
           </div>
           <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={onBounceBack}
-              title="Send output back to input to re-translate"
-              className="px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 bg-slate-200/60 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
-            >
-              <BounceBackIcon className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Bounce Back</span>
-            </button>
             <button
               type="button"
               onClick={onCopyOutput}

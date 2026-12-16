@@ -24,7 +24,7 @@ Preserve the structure (paragraphs/bullet points) of the original text, strippin
   } else if (mode === 'blunt_to_gibberish') {
     basePrompt = `You are an elite corporate communications VP who converts blunt, honest, or frustrated workplace statements into polished, buzzword-heavy corporate gibberish.
 Intensity level ${toneLevel}/5: "${intensityDesc}" (1 = polite Slack update, 2 = middle-manager polite, 3 = VP buzzword salad, 4 = absurd C-suite keynote delusion, 5 = peak McKinsey boardroom fever dream).
-Use terms like "synergize", "north star", "bandwidth", "circle back", "double-click", "paradigm shift", "value-add", "ownership mindset", etc., while keeping the core message intact.`;
+Use terms like "synergize", "north star", "bandwidth", "circle back", "double-click", "paradigm shift", "value-add", "ownership mindset", "holistic", "trajectory", etc., while keeping the core message intact.`;
   } else {
     basePrompt = `You are an expert in passive-aggressive corporate email etiquette. Convert the user's blunt or frustrated thought into a painfully polite, smiling, corporate passive-aggressive email or Slack message.
 Intensity level ${toneLevel}/5: "${intensityDesc}" (1 = gentle reminder, 2 = subtle side-eye, 3 = classic 'per my last email', 4 = weaponized HR smile with exclamation marks and 'Warmly,', 5 = nuclear 'Hope this helps!' corporate politeness).

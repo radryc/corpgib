@@ -234,10 +234,6 @@
                         </span>
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <button onclick="useOutputAsInput()" title="Send output back to input to re-translate" class="px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 bg-slate-200/60 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-lg transition-colors flex items-center gap-1">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg>
-                            <span class="hidden sm:inline">Bounce Back</span>
-                        </button>
                         <button onclick="copyOutput()" class="px-2.5 py-1 text-xs font-semibold text-white bg-slate-800 hover:bg-slate-700 dark:bg-indigo-600 dark:hover:bg-indigo-500 rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
                             <span>Copy</span>
@@ -471,15 +467,6 @@
             }
         }
 
-        // --- Bounce Output back to Input ---
-        function useOutputAsInput() {
-            const currentOut = outputText.textContent.trim();
-            if (!currentOut) return;
-            inputText.value = currentOut;
-            charCount.textContent = `${inputText.value.length} chars`;
-            showToast('Output moved to input box!');
-        }
-
         // --- Load Preset ---
         function loadPreset(key) {
             const preset = presets[key];
@@ -616,7 +603,7 @@ Preserve the structure (paragraphs/bullet points) of the original text, strippin
             } else if (currentMode === 'blunt_to_gibberish') {
                 systemInstruction = `You are an elite corporate communications VP who converts blunt, honest, or frustrated workplace statements into polished, buzzword-heavy corporate gibberish.
 Intensity level: "${intensityDesc}" (1 = middle-manager polite, 2 = VP buzzword salad, 3 = absurd C-suite keynote delusion).
-Use terms like "synergize", "north star", "bandwidth", "circle back", "double-click", "paradigm shift", "value-add", "ownership mindset", etc., while keeping the core message intact.`;
+Use terms like "synergize", "north star", "bandwidth", "circle back", "double-click", "paradigm shift", "value-add", "ownership mindset", "holistic", "trajectory", etc., while keeping the core message intact.`;
             } else {
                 systemInstruction = `You are an expert in passive-aggressive corporate email etiquette. Convert the user's blunt or frustrated thought into a painfully polite, smiling, corporate passive-aggressive email or Slack message.
 Intensity level: "${intensityDesc}" (1 = subtle side-eye, 2 = classic 'per my last email', 3 = weaponized HR smile with exclamation marks and 'Warmly,').

@@ -1,4 +1,4 @@
-# CircleBack™ — Corporate Gibberish ↔ Blunt English AI
+# CorpGib™ — Corporate Gibberish ↔ Blunt English AI
 
 A modern React + TypeScript + Vite + Tailwind CSS application refactored from `corporate_gibberish_translator.html`, preserving its clean UI while adding full **Bring-Your-Own-Key (BYOK)** support for multiple AI providers and models.
 
