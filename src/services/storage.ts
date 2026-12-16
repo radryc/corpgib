@@ -117,13 +117,34 @@ export function loadSettings(): AISettings {
       : defaults.rememberKeys;
 
   const models = mergeRecord(defaults.models, storedConfig?.models);
-  const DEPRECATED_GEMINI_MODELS = new Set([
-    'gemini-2.5-flash',
-    'gemini-2.5-pro',
-    'gemini-2.0-flash',
-  ]);
-  if (DEPRECATED_GEMINI_MODELS.has(models.gemini)) {
-    models.gemini = PROVIDERS.gemini.defaultModel;
+  const DEPRECATED_MODELS: Partial<Record<ProviderId, Set<string>>> = {
+    gemini: new Set(['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash']),
+    openai: new Set([
+      'gpt-4o-mini',
+      'gpt-4o',
+      'gpt-4.1-mini',
+      'gpt-4.1',
+      'o4-mini',
+      'gpt-5',
+      'gpt-5-mini',
+    ]),
+    anthropic: new Set([
+      'claude-sonnet-4-20250514',
+      'claude-3-7-sonnet-latest',
+      'claude-3-5-haiku-latest',
+    ]),
+    deepseek: new Set(['deepseek-chat', 'deepseek-reasoner']),
+    openrouter: new Set([
+      'google/gemini-2.5-flash',
+      'openai/gpt-4o-mini',
+      'anthropic/claude-sonnet-4',
+      'meta-llama/llama-3.3-70b-instruct',
+    ]),
+  };
+  for (const def of PROVIDER_LIST) {
+    if (DEPRECATED_MODELS[def.id]?.has(models[def.id])) {
+      models[def.id] = def.defaultModel;
+    }
   }
 
   const customBaseUrl =

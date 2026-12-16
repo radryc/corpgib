@@ -9,20 +9,28 @@ describe('App', () => {
     sessionStorage.clear();
   });
 
-  it('renders initial Q4 Product Delivery preset, Brutally Honest default intensity (3/5), and Corporate BS meter', () => {
+  it('renders initial Boring Meeting Summary preset in Blunt -> Gibberish mode with level 3/5 intensity', () => {
     render(<App />);
 
     expect(screen.getByText(/SynergyTranslate/i)).toBeInTheDocument();
-    expect(screen.getByText(/Brutally Honest/i)).toBeInTheDocument();
-    expect(screen.getByText(/\(3\/5\)/)).toBeInTheDocument();
-    expect(screen.getByText('94% — Hazard Level')).toBeInTheDocument();
-    expect(screen.getByText(/"moving the needle"/)).toBeInTheDocument();
+    expect(document.getElementById('inputBadge')).toHaveTextContent(
+      'BLUNT ENGLISH'
+    );
+    expect(document.getElementById('outputBadge')).toHaveTextContent(
+      'CORPORATE GIBBERISH'
+    );
+    expect(document.getElementById('toneLabel')).toHaveTextContent(
+      'VP Buzzword Salad (3/5)'
+    );
+    expect(screen.getByText('93% — Calendar-Inviting Fluff')).toBeInTheDocument();
+    expect(screen.getByText(/"high-level alignment"/)).toBeInTheDocument();
     expect(screen.getByTestId('provider-status-pill')).toHaveTextContent(
       'Configure AI Key'
     );
   });
 
-  it('updates tone label across all 5 intensity levels', () => {
+  it('updates tone label across all 5 intensity levels and defaults Gibberish -> Blunt to Brutally Honest', async () => {
+    const user = userEvent.setup();
     render(<App />);
 
     const slider = screen.getByRole('slider', { name: /Tone Intensity/i });
@@ -30,12 +38,20 @@ describe('App', () => {
     expect(slider).toHaveAttribute('max', '5');
 
     fireEvent.change(slider, { target: { value: '1' } });
-    expect(screen.getByText(/Diplomatic Nudge/i)).toBeInTheDocument();
-    expect(screen.getByText(/\(1\/5\)/)).toBeInTheDocument();
+    expect(document.getElementById('toneLabel')).toHaveTextContent(
+      'Polite Slack Update (1/5)'
+    );
 
     fireEvent.change(slider, { target: { value: '5' } });
-    expect(screen.getByText(/Scorched-Earth HR Risk/i)).toBeInTheDocument();
-    expect(screen.getByText(/\(5\/5\)/)).toBeInTheDocument();
+    expect(document.getElementById('toneLabel')).toHaveTextContent(
+      'McKinsey Boardroom Fever Dream (5/5)'
+    );
+
+    fireEvent.change(slider, { target: { value: '3' } });
+    await user.click(document.getElementById('mode-gibberish_to_blunt')!);
+    expect(document.getElementById('toneLabel')).toHaveTextContent(
+      'Brutally Honest (3/5)'
+    );
   });
 
   it('updates badges and tone labels when switching translation modes', async () => {
@@ -85,7 +101,7 @@ describe('App', () => {
       screen.queryByRole('dialog', { name: /AI Provider & API Key Settings/i })
     ).not.toBeInTheDocument();
     expect(screen.getByTestId('provider-status-pill')).toHaveTextContent(
-      'OpenAI • gpt-4o-mini'
+      'OpenAI • gpt-6-luna'
     );
   });
 

@@ -36,7 +36,7 @@ describe('storage service', () => {
   it('persists provider, models, and per-provider API keys in localStorage when rememberKeys is true', () => {
     const settings = getDefaultSettings();
     settings.provider = 'anthropic';
-    settings.models.anthropic = 'claude-3-7-sonnet-latest';
+    settings.models.anthropic = 'claude-opus-5-5';
     settings.apiKeys.gemini = 'gem-123';
     settings.apiKeys.anthropic = 'ant-456';
     settings.rememberKeys = true;
@@ -48,7 +48,7 @@ describe('storage service', () => {
 
     const loaded = loadSettings();
     expect(loaded.provider).toBe('anthropic');
-    expect(loaded.models.anthropic).toBe('claude-3-7-sonnet-latest');
+    expect(loaded.models.anthropic).toBe('claude-opus-5-5');
     expect(loaded.apiKeys.gemini).toBe('gem-123');
     expect(loaded.apiKeys.anthropic).toBe('ant-456');
   });
@@ -98,16 +98,26 @@ describe('storage service', () => {
     expect(isProviderConfigured(settings)).toBe(true);
   });
 
-  it('auto-migrates deprecated gemini-2.5-flash in saved settings to gemini-3.5-flash-lite', () => {
+  it('auto-migrates deprecated legacy models in saved settings to current defaults', () => {
     localStorage.setItem(
       SETTINGS_STORAGE_KEY,
       JSON.stringify({
         provider: 'gemini',
-        models: { gemini: 'gemini-2.5-flash' },
+        models: {
+          gemini: 'gemini-2.5-flash',
+          openai: 'gpt-4o-mini',
+          anthropic: 'claude-sonnet-4-20250514',
+          deepseek: 'deepseek-chat',
+          openrouter: 'google/gemini-2.5-flash',
+        },
       })
     );
 
     const loaded = loadSettings();
     expect(loaded.models.gemini).toBe('gemini-3.5-flash-lite');
+    expect(loaded.models.openai).toBe('gpt-6-luna');
+    expect(loaded.models.anthropic).toBe('claude-sonnet-5-5');
+    expect(loaded.models.deepseek).toBe('deepseek-flash');
+    expect(loaded.models.openrouter).toBe('openrouter/auto');
   });
 });

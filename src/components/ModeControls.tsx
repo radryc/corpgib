@@ -27,21 +27,6 @@ export const ModeControls: React.FC<ModeControlsProps> = ({
       <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 dark:bg-slate-950 p-1.5 rounded-xl border border-slate-200/50 dark:border-slate-800/80">
         <button
           type="button"
-          id="mode-gibberish_to_blunt"
-          onClick={() => onModeChange('gibberish_to_blunt')}
-          className={`flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
-            mode === 'gibberish_to_blunt'
-              ? ACTIVE_TAB_CLASSES
-              : INACTIVE_TAB_CLASSES
-          }`}
-        >
-          <span>👔 Gibberish</span>
-          <ArrowRightIcon className="w-3.5 h-3.5 opacity-70" />
-          <span>🪓 Blunt</span>
-        </button>
-
-        <button
-          type="button"
           id="mode-blunt_to_gibberish"
           onClick={() => onModeChange('blunt_to_gibberish')}
           className={`flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
@@ -53,6 +38,21 @@ export const ModeControls: React.FC<ModeControlsProps> = ({
           <span>🪓 Blunt</span>
           <ArrowRightIcon className="w-3.5 h-3.5 opacity-70" />
           <span>👔 Gibberish</span>
+        </button>
+
+        <button
+          type="button"
+          id="mode-gibberish_to_blunt"
+          onClick={() => onModeChange('gibberish_to_blunt')}
+          className={`flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+            mode === 'gibberish_to_blunt'
+              ? ACTIVE_TAB_CLASSES
+              : INACTIVE_TAB_CLASSES
+          }`}
+        >
+          <span>👔 Gibberish</span>
+          <ArrowRightIcon className="w-3.5 h-3.5 opacity-70" />
+          <span>🪓 Blunt</span>
         </button>
 
         <button

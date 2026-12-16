@@ -275,7 +275,7 @@ async function callOpenAICompatible(
 
   if (
     settings.provider === 'openai' ||
-    (settings.provider === 'deepseek' && model === 'deepseek-chat')
+    (settings.provider === 'deepseek' && model === 'deepseek-flash')
   ) {
     body.response_format = { type: 'json_object' };
   }

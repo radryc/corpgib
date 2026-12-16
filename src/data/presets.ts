@@ -2,6 +2,26 @@ import type { Preset, ToneLevel, TranslationMode } from '../types/translator';
 
 export const PRESETS: Preset[] = [
   {
+    id: 'boring_meeting',
+    emoji: '📝',
+    label: 'Boring Meeting Summary',
+    mode: 'blunt_to_gibberish',
+    input:
+      "We spent an hour talking in circles about the same project from last month. Nobody agreed on the budget, Bob forgot to finish his slides, and Sarah didn't show up. We decided nothing and scheduled another meeting next Tuesday to talk about it again.",
+    output:
+      "Executive Sync Recap: We conducted an energizing, high-level alignment session to revisit key strategic pillars from last month's roadmap. While cross-functional stakeholders surfaced rich perspectives around budget optimization, we identified an opportunity to further refine deck readiness and ensure full leadership representation at our next touchpoint. Next Steps: We are proactively scheduling a focused Tuesday deep-dive to crystallize ownership and unlock decisive momentum.",
+    score: 93,
+    verdict: '93% — Calendar-Inviting Fluff',
+    triggers: [
+      'high-level alignment',
+      'strategic pillars',
+      'budget optimization',
+      'deck readiness',
+      'focused deep-dive',
+      'unlock decisive momentum',
+    ],
+  },
+  {
     id: 'q4_delivery',
     emoji: '🚀',
     label: 'Q4 Product Delivery',

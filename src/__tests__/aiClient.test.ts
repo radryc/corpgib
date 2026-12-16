@@ -90,7 +90,7 @@ describe('aiClient', () => {
 
     const settings = getDefaultSettings();
     settings.provider = 'openai';
-    settings.models.openai = 'gpt-4o-mini';
+    settings.models.openai = 'gpt-6-luna';
     settings.apiKeys.openai = 'sk-test-openai';
 
     const res = await translateText(
@@ -215,7 +215,7 @@ describe('aiClient', () => {
 
     const settings = getDefaultSettings();
     settings.provider = 'opencode';
-    settings.models.opencode = 'big-pickle';
+    settings.models.opencode = 'deepseek-v4.1-flash-free';
     settings.apiKeys.opencode = 'zen-secret-key';
 
     const res = await translateText(
@@ -232,11 +232,11 @@ describe('aiClient', () => {
       'Bearer zen-secret-key'
     );
     const body = JSON.parse(init.body as string);
-    expect(body.model).toBe('big-pickle');
+    expect(body.model).toBe('deepseek-v4.1-flash-free');
     expect(body.response_format).toBeUndefined();
   });
 
-  it('sends DeepSeek requests to https://api.deepseek.com/chat/completions with json_object for deepseek-chat and without for deepseek-reasoner', async () => {
+  it('sends DeepSeek requests to https://api.deepseek.com/chat/completions with json_object for deepseek-flash and without for deepseek-v4-pro', async () => {
     const mockFetch = vi
       .fn()
       .mockResolvedValueOnce(
@@ -281,7 +281,7 @@ describe('aiClient', () => {
 
     const settings = getDefaultSettings();
     settings.provider = 'deepseek';
-    settings.models.deepseek = 'deepseek-chat';
+    settings.models.deepseek = 'deepseek-flash';
     settings.apiKeys.deepseek = 'sk-deepseek-test';
 
     const chatRes = await translateText(
@@ -301,7 +301,7 @@ describe('aiClient', () => {
       type: 'json_object',
     });
 
-    settings.models.deepseek = 'deepseek-reasoner';
+    settings.models.deepseek = 'deepseek-v4-pro';
     const reasonerRes = await translateText(
       'Sync later.',
       'gibberish_to_blunt',

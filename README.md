@@ -11,7 +11,7 @@ A modern React + TypeScript + Vite + Tailwind CSS application refactored from `c
   - `🪓 Blunt → 👔 Gibberish`: Transforms direct thoughts into polished executive buzzword salad.
   - `🙂 Passive-Aggressive Exec`: Converts raw frustration into smiling, "per my last email" corporate etiquette.
 - **Tone Intensity Slider (1–5)**: Adjusts output across 5 levels from *Diplomatic Nudge* to *Scorched-Earth HR Risk* (defaulting to level 3: *Brutally Honest*, with mode-specific labels for all modes).
-- **Quick Scenarios**: 5 built-in corporate presets (Q4 Product Delivery, Friday Slack Ping, Do More With Less, "Per My Last Email", "Right-Sizing" Memo).
+- **Quick Scenarios**: 6 built-in corporate presets (defaulting to *Boring Meeting Summary* in `🪓 Blunt → 👔 Gibberish` mode, plus Q4 Product Delivery, Friday Slack Ping, Do More With Less, "Per My Last Email", and "Right-Sizing" Memo).
 - **BS / Bluntness Meter**: Displays a percentage score, humorous verdict, and flagged buzzword/phrase chips.
 - **Multi-Provider AI Settings Modal**:
   - Switch providers, pick from recommended models or enter a custom model ID, set API keys (with show/hide & clear), and test the connection directly from the browser.
@@ -23,12 +23,12 @@ A modern React + TypeScript + Vite + Tailwind CSS application refactored from `c
 | Provider | Default Model | Endpoint / Notes |
 | --- | --- | --- |
 | **Google Gemini** | `gemini-3.5-flash-lite` | Native `responseSchema` structured JSON |
-| **OpenAI** | `gpt-4o-mini` | Chat Completions (`json_object` mode) |
-| **Anthropic Claude** | `claude-sonnet-4-20250514` | Messages API (`anthropic-dangerous-direct-browser-access`) |
-| **DeepSeek** | `deepseek-chat` | DeepSeek Chat & Reasoner via `api.deepseek.com` |
-| **OpenRouter** | `google/gemini-2.5-flash` | OpenAI-compatible gateway |
-| **OpenCode Zen** | `big-pickle` | Curated frontier & free models via `opencode.ai/zen/v1` |
-| **Custom / Local** | `llama3.2` | Any OpenAI-compatible URL (e.g., Ollama `http://localhost:11434/v1`) |
+| **OpenAI** | `gpt-6-luna` | GPT-6 Luna / Terra / Sol / Astra (`json_object` mode) |
+| **Anthropic Claude** | `claude-sonnet-5-5` | Claude 5.5 Sonnet / Haiku / Opus (`anthropic-dangerous-direct-browser-access`) |
+| **DeepSeek** | `deepseek-flash` | DeepSeek V4 Flash & V4 Pro via `api.deepseek.com` |
+| **OpenRouter** | `openrouter/auto` | OpenAI-compatible gateway |
+| **OpenCode Zen** | `deepseek-v4.1-flash-free` | Curated frontier & free models via `opencode.ai/zen/v1` |
+| **Custom / Local** | `qwen3:8b` | Any OpenAI-compatible URL (e.g., Ollama `http://localhost:11434/v1`) |
 
 ## Quickstart
 
