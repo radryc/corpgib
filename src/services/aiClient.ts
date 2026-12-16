@@ -240,8 +240,8 @@ async function callOpenAICompatible(
     baseUrl = 'https://api.deepseek.com';
   } else if (settings.provider === 'openrouter') {
     baseUrl = 'https://openrouter.ai/api/v1';
-  } else if (settings.provider === 'opencode') {
-    baseUrl = 'https://opencode.ai/zen/v1';
+  } else if (settings.provider === 'mistral') {
+    baseUrl = 'https://api.mistral.ai/v1';
   } else {
     baseUrl = settings.customBaseUrl.trim().replace(/\/+$/, '');
     if (!baseUrl) {
@@ -275,6 +275,7 @@ async function callOpenAICompatible(
 
   if (
     settings.provider === 'openai' ||
+    settings.provider === 'mistral' ||
     (settings.provider === 'deepseek' && model === 'deepseek-flash')
   ) {
     body.response_format = { type: 'json_object' };

@@ -191,7 +191,7 @@ describe('aiClient', () => {
     expect((init.headers as Record<string, string>).Authorization).toBeUndefined();
   });
 
-  it('sends OpenCode Zen requests to https://opencode.ai/zen/v1/chat/completions without response_format', async () => {
+  it('sends Mistral AI requests to https://api.mistral.ai/v1/chat/completions with json_object response_format', async () => {
     const mockFetch = vi.fn().mockResolvedValue(
       new Response(
         JSON.stringify({
@@ -214,9 +214,9 @@ describe('aiClient', () => {
     vi.stubGlobal('fetch', mockFetch);
 
     const settings = getDefaultSettings();
-    settings.provider = 'opencode';
-    settings.models.opencode = 'deepseek-v4.1-flash-free';
-    settings.apiKeys.opencode = 'zen-secret-key';
+    settings.provider = 'mistral';
+    settings.models.mistral = 'mistral-small-latest';
+    settings.apiKeys.mistral = 'mistral-secret-key';
 
     const res = await translateText(
       'Bandwidth check',
@@ -227,13 +227,13 @@ describe('aiClient', () => {
 
     expect(res.translation).toBe('We need more money.');
     const [url, init] = mockFetch.mock.calls[0];
-    expect(url).toBe('https://opencode.ai/zen/v1/chat/completions');
+    expect(url).toBe('https://api.mistral.ai/v1/chat/completions');
     expect((init.headers as Record<string, string>).Authorization).toBe(
-      'Bearer zen-secret-key'
+      'Bearer mistral-secret-key'
     );
     const body = JSON.parse(init.body as string);
-    expect(body.model).toBe('deepseek-v4.1-flash-free');
-    expect(body.response_format).toBeUndefined();
+    expect(body.model).toBe('mistral-small-latest');
+    expect(body.response_format).toEqual({ type: 'json_object' });
   });
 
   it('sends DeepSeek requests to https://api.deepseek.com/chat/completions with json_object for deepseek-flash and without for deepseek-v4-pro', async () => {

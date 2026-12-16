@@ -29,7 +29,7 @@ const requiredCspSnippets = [
   'https://api.anthropic.com',
   'https://api.deepseek.com',
   'https://openrouter.ai',
-  'https://opencode.ai',
+  'https://api.mistral.ai',
 ];
 
 for (const snippet of requiredCspSnippets) {

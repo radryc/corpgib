@@ -26,7 +26,7 @@ function buildEnvKeys(): Record<ProviderId, string> {
       anthropic: '',
       deepseek: '',
       openrouter: '',
-      opencode: '',
+      mistral: '',
       custom: '',
     };
   }
@@ -37,7 +37,7 @@ function buildEnvKeys(): Record<ProviderId, string> {
     anthropic: env.VITE_ANTHROPIC_API_KEY?.trim() || '',
     deepseek: env.VITE_DEEPSEEK_API_KEY?.trim() || '',
     openrouter: env.VITE_OPENROUTER_API_KEY?.trim() || '',
-    opencode: env.VITE_OPENCODE_API_KEY?.trim() || '',
+    mistral: env.VITE_MISTRAL_API_KEY?.trim() || '',
     custom: env.VITE_CUSTOM_API_KEY?.trim() || '',
   };
 }

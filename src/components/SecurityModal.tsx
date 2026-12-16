@@ -12,7 +12,7 @@ const ALLOWED_CONNECT_DOMAINS = [
   'api.anthropic.com (Anthropic Claude)',
   'api.deepseek.com (DeepSeek)',
   'openrouter.ai (OpenRouter)',
-  'opencode.ai (OpenCode Zen)',
+  'api.mistral.ai (Mistral AI)',
   'localhost / 127.0.0.1 (Local Ollama / LM Studio)',
 ];
 

@@ -121,6 +121,6 @@ describe('App', () => {
     expect(within(dialog).getByText(/api\.openai\.com/i)).toBeInTheDocument();
     expect(within(dialog).getByText(/api\.anthropic\.com/i)).toBeInTheDocument();
     expect(within(dialog).getByText(/api\.deepseek\.com/i)).toBeInTheDocument();
-    expect(within(dialog).getByText(/opencode\.ai/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/api\.mistral\.ai/i)).toBeInTheDocument();
   });
 });

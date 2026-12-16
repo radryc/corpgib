@@ -30,7 +30,7 @@ export type ProviderId =
   | 'anthropic'
   | 'deepseek'
   | 'openrouter'
-  | 'opencode'
+  | 'mistral'
   | 'custom';
 
 export interface ProviderModelOption {
