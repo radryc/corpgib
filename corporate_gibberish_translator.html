@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SynergyTranslate™ | Corporate Gibberish ↔ Blunt English AI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-once': 'spin 0.4s ease-in-out',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbars and smooth transitions */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.6);
+        }
+        
+        /* Custom Range Slider Styling */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -5px;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #4f46e5;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        .dark input[type="range"]::-webkit-slider-thumb {
+            background: #6366f1;
+            border-color: #1e293b;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-extrabold text-lg tracking-tight">SynergyTranslate<sup class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">TM</sup></span>
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">
+                            NoBS.ai v2.4
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Enterprise-grade jargon decompression & passive-aggression engine</p>
+                </div>
+            </div>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <span class="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 rounded-full border border-emerald-200/60 dark:border-emerald-800/50">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Gemini AI Active
+                </span>
+
+                <!-- Dark Mode Toggle -->
+                <button id="themeToggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+                    <!-- Sun Icon (Dark Mode) -->
+                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <!-- Moon Icon (Light Mode) -->
+                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col gap-6">
+
+        <!-- Mode Selector & Presets Bar -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            
+            <!-- Translation Mode Tabs -->
+            <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 dark:bg-slate-950 p-1.5 rounded-xl border border-slate-200/50 dark:border-slate-800/80">
+                <button onclick="setMode('gibberish_to_blunt')" id="mode-gibberish_to_blunt" class="mode-btn flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm">
+                    <span>👔 Gibberish</span>
+                    <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    <span>🪓 Blunt</span>
+                </button>
+                
+                <button onclick="setMode('blunt_to_gibberish')" id="mode-blunt_to_gibberish" class="mode-btn flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all flex items-center justify-center gap-2">
+                    <span>🪓 Blunt</span>
+                    <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    <span>👔 Gibberish</span>
+                </button>
+
+                <button onclick="setMode('passive_aggressive')" id="mode-passive_aggressive" class="mode-btn flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all flex items-center justify-center gap-1.5">
+                    <span>🙂 Passive-Aggressive Exec</span>
+                </button>
+            </div>
+
+            <!-- Tone Intensity Slider -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 px-2">
+                <div class="flex items-center justify-between sm:justify-start gap-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Intensity:</span>
+                    <span id="toneLabel" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/70 px-2.5 py-0.5 rounded-md min-w-[145px] text-center">
+                        Brutally Honest
+                    </span>
+                </div>
+                <input type="range" id="toneSlider" min="1" max="3" value="2" class="w-full sm:w-36 bg-slate-200 dark:bg-slate-700 rounded-lg">
+            </div>
+        </div>
+
+        <!-- Quick-Load Presets -->
+        <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1 flex items-center gap-1">
+                <svg class="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"></path></svg>
+                Quick Scenarios:
+            </span>
+            <button onclick="loadPreset('q4_delivery')" class="preset-chip text-xs font-medium px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 border border-slate-200 dark:border-slate-800 transition-all shadow-2xs">
+                🚀 Q4 Product Delivery
+            </button>
+            <button onclick="loadPreset('friday_ping')" class="preset-chip text-xs font-medium px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 border border-slate-200 dark:border-slate-800 transition-all shadow-2xs">
+                💬 Friday 4:55 PM Slack Ping
+            </button>
+            <button onclick="loadPreset('no_budget')" class="preset-chip text-xs font-medium px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 border border-slate-200 dark:border-slate-800 transition-all shadow-2xs">
+                💸 Do More With Less
+            </button>
+            <button onclick="loadPreset('per_my_email')" class="preset-chip text-xs font-medium px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 border border-slate-200 dark:border-slate-800 transition-all shadow-2xs">
+                📧 "Per My Last Email"
+            </button>
+            <button onclick="loadPreset('layoff_spin')" class="preset-chip text-xs font-medium px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 border border-slate-200 dark:border-slate-800 transition-all shadow-2xs">
+                📉 "Right-Sizing" Memo
+            </button>
+        </div>
+
+        <!-- Split-Screen Translator Workspace -->
+        <div class="relative grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6 items-stretch flex-1">
+            
+            <!-- LEFT PANE: INPUT -->
+            <div class="flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-all focus-within:ring-2 focus-within:ring-indigo-500/40 focus-within:border-indigo-500">
+                <!-- Pane Header -->
+                <div class="px-4 py-3 bg-slate-50/70 dark:bg-slate-800/40 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span id="inputBadge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                            CORPORATE GIBBERISH
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="charCount" class="text-xs font-mono text-slate-400">0 chars</span>
+                        <button onclick="clearInput()" title="Clear text" class="p-1.5 text-slate-400 hover:text-rose-500 rounded-lg hover:bg-slate-200/50 dark:hover:bg-slate-800 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Textarea -->
+                <textarea id="inputText" rows="9" placeholder="Paste corporate jargon, a Slack message, or your unfiltered blunt thoughts here..." class="w-full flex-1 p-4 sm:p-5 bg-transparent resize-none focus:outline-none text-sm sm:text-base leading-relaxed placeholder:text-slate-400 dark:placeholder:text-slate-600"></textarea>
+
+                <!-- Pane Footer / Action Bar -->
+                <div class="px-4 py-3 bg-slate-50/50 dark:bg-slate-900/80 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3">
+                    <span class="text-[11px] text-slate-400 hidden sm:inline">Tip: Press <kbd class="px-1.5 py-0.5 text-[10px] font-mono bg-slate-200 dark:bg-slate-800 rounded">Ctrl + Enter</kbd> to translate</span>
+                    <button id="translateBtn" onclick="handleTranslate()" class="w-full sm:w-auto ml-auto px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-semibold text-sm shadow-md shadow-indigo-600/20 transition-all flex items-center justify-center gap-2">
+                        <svg id="translateIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        <span id="translateBtnText">Translate Now</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CENTER SWAP BUTTON (Desktop Floating / Mobile Centered) -->
+            <div class="flex justify-center lg:block lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 z-20 -my-2 lg:my-0">
+                <button id="swapBtn" onclick="swapLanguages()" title="Swap Translation Direction" class="group p-3 rounded-full bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 shadow-lg hover:shadow-indigo-500/20 transition-all active:scale-90">
+                    <svg class="w-5 h-5 transition-transform duration-300 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- RIGHT PANE: OUTPUT -->
+            <div class="flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                <!-- Pane Header -->
+                <div class="px-4 py-3 bg-slate-50/70 dark:bg-slate-800/40 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span id="outputBadge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                            BLUNT ENGLISH
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="useOutputAsInput()" title="Send output back to input to re-translate" class="px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 bg-slate-200/60 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-lg transition-colors flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg>
+                            <span class="hidden sm:inline">Bounce Back</span>
+                        </button>
+                        <button onclick="copyOutput()" class="px-2.5 py-1 text-xs font-semibold text-white bg-slate-800 hover:bg-slate-700 dark:bg-indigo-600 dark:hover:bg-indigo-500 rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Output Display Area -->
+                <div class="relative flex-1 p-4 sm:p-5 flex flex-col min-h-[220px]">
+                    <!-- Loading Overlay -->
+                    <div id="loadingOverlay" class="hidden absolute inset-0 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xs z-10 flex flex-col items-center justify-center gap-3 p-6 text-center">
+                        <div class="w-10 h-10 border-4 border-indigo-200 dark:border-indigo-900 border-t-indigo-600 dark:border-t-indigo-400 rounded-full animate-spin"></div>
+                        <p id="loadingText" class="text-sm font-semibold text-slate-700 dark:text-slate-200 animate-pulse">Decompressing corporate buzzwords...</p>
+                    </div>
+
+                    <!-- Translated Text -->
+                    <div id="outputText" class="flex-1 text-sm sm:text-base leading-relaxed whitespace-pre-wrap text-slate-800 dark:text-slate-100"></div>
+                </div>
+
+                <!-- BS / Bluntness Meter Footer -->
+                <div class="px-4 py-3.5 bg-slate-50/80 dark:bg-slate-950/60 border-t border-slate-200/80 dark:border-slate-800 flex flex-col gap-2.5">
+                    <div class="flex items-center justify-between text-xs">
+                        <span id="meterTitle" class="font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                            📊 Corporate BS Density (Input)
+                        </span>
+                        <span id="meterScoreLabel" class="font-mono font-bold text-rose-600 dark:text-rose-400">
+                            94% — Hazard Level
+                        </span>
+                    </div>
+                    <!-- Progress Bar -->
+                    <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div id="meterBar" class="h-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 rounded-full transition-all duration-700 ease-out" style="width: 94%;"></div>
+                    </div>
+                    <!-- Detected Buzzwords / Triggers Chips -->
+                    <div id="detectedTriggers" class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                        <!-- Dynamically populated pills -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-semibold border border-slate-700 dark:border-slate-200">
+            <svg class="w-5 h-5 text-emerald-400 dark:text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            <span id="toastMessage">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Application Logic & Gemini API Integration -->
+    <script>
+        // --- State Management ---
+        let currentMode = 'gibberish_to_blunt'; // 'gibberish_to_blunt' | 'blunt_to_gibberish' | 'passive_aggressive'
+        let toneLevel = 2; // 1, 2, or 3
+
+        // --- Presets Data ---
+        const presets = {
+            q4_delivery: {
+                mode: 'gibberish_to_blunt',
+                input: "To ensure we are moving the needle on our North Star metrics, our Q4 roadmap prioritizes frictionless, end-to-end value delivery. Rather than operating in legacy silos, our cross-functional tiger teams are double-clicking on agile sprint velocity to synergize customer-centric ideation with scalable execution. Let’s circle back offline to unpack the bandwidth required to action these learnings.",
+                output: "We need to release our product before the end of the year without breaking anything, and we want people to actually buy it. Instead of teams ignoring each other like usual, we are putting a few people together to work faster and build things customers actually want. Let’s talk later to figure out who actually has time to do all this work.",
+                score: 94,
+                verdict: "94% — Hazard Level",
+                triggers: ["moving the needle", "North Star metrics", "tiger teams", "double-clicking", "synergize", "circle back offline", "unpack the bandwidth"]
+            },
+            friday_ping: {
+                mode: 'gibberish_to_blunt',
+                input: "Hey! Quick touchpoint before we wrap for the weekend—wanted to socialize a high-priority pivot from leadership. Do you have bandwidth to take a quick pass at re-architecting the deck so we can hit the ground running Monday at 8 AM? No rush, just whenever you have a breather!",
+                output: "I’m ruining your Friday evening because upper management changed their minds at the last minute. You have to work all weekend to redo this presentation so I look good in my 8 AM meeting on Monday.",
+                score: 88,
+                verdict: "88% — Weekend Ruiner",
+                triggers: ["Quick touchpoint", "socialize a pivot", "have bandwidth", "hit the ground running", "No rush"]
+            },
+            no_budget: {
+                mode: 'blunt_to_gibberish',
+                input: "We have zero budget and we aren't hiring anyone else. You have to do the work of three people, figure out the missing requirements yourself, and still finish by Friday.",
+                output: "We are empowering the team to lean into an entrepreneurial ownership mindset and maximize operational efficiency within our current resource envelope. By thriving in ambiguity and driving scrappy, high-velocity execution, we have an exciting opportunity to unlock 3x value delivery ahead of Friday's milestone.",
+                score: 91,
+                verdict: "91% — Executive Spin",
+                triggers: ["ownership mindset", "resource envelope", "thriving in ambiguity", "scrappy execution", "unlock 3x value"]
+            },
+            per_my_email: {
+                mode: 'passive_aggressive',
+                input: "I already answered this question three days ago. Please actually read the document I attached instead of wasting my time.",
+                output: "Hi there! Thanks so much for reaching out and keeping this top of mind. Per my last email (re-attached here for your convenience!), I actually outlined those exact details on Tuesday—specifically in section two. Let me know if anything remains unclear once you've had a chance to digest it! Warmly,",
+                score: 96,
+                verdict: "96% — Weaponized Politeness",
+                triggers: ["Thanks so much", "top of mind", "Per my last email", "for your convenience!", "chance to digest", "Warmly,"]
+            },
+            layoff_spin: {
+                mode: 'gibberish_to_blunt',
+                input: "After careful strategic evaluation, we are executing a targeted organizational right-sizing to flatten our operational hierarchy, eliminate redundancies, and sharpen our core focus for sustainable long-term profitability.",
+                output: "Executives miscalculated growth, so we are firing a bunch of people today to cut costs and keep our stock price from dropping.",
+                score: 98,
+                verdict: "98% — Maximum Corporate Shield",
+                triggers: ["strategic evaluation", "organizational right-sizing", "flatten hierarchy", "eliminate redundancies", "sustainable profitability"]
+            }
+        };
+
+        // --- Tone Labels per Mode ---
+        const toneConfigs = {
+            gibberish_to_blunt: {
+                1: "Politely Direct",
+                2: "Brutally Honest",
+                3: "Zero-Filter Savage"
+            },
+            blunt_to_gibberish: {
+                1: "Middle-Manager Polite",
+                2: "VP Buzzword Salad",
+                3: "C-Suite Keynote Delusion"
+            },
+            passive_aggressive: {
+                1: "Subtle Side-Eye",
+                2: "Per My Last Email",
+                3: "Weaponized HR Smile"
+            }
+        };
+
+        // --- DOM Elements ---
+        const inputText = document.getElementById('inputText');
+        const outputText = document.getElementById('outputText');
+        const charCount = document.getElementById('charCount');
+        const toneSlider = document.getElementById('toneSlider');
+        const toneLabel = document.getElementById('toneLabel');
+        const inputBadge = document.getElementById('inputBadge');
+        const outputBadge = document.getElementById('outputBadge');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const loadingText = document.getElementById('loadingText');
+        const meterTitle = document.getElementById('meterTitle');
+        const meterScoreLabel = document.getElementById('meterScoreLabel');
+        const meterBar = document.getElementById('meterBar');
+        const detectedTriggers = document.getElementById('detectedTriggers');
+
+        // --- Initialization ---
+        window.addEventListener('DOMContentLoaded', () => {
+            // Load initial preset
+            loadPreset('q4_delivery');
+            
+            // Check system dark mode preference
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.classList.add('dark');
+            }
+        });
+
+        // --- Dark Mode Toggle ---
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // --- Character Counter & Keyboard Shortcut ---
+        inputText.addEventListener('input', () => {
+            charCount.textContent = `${inputText.value.length} chars`;
+        });
+
+        inputText.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                handleTranslate();
+            }
+        });
+
+        // --- Tone Slider Listener ---
+        toneSlider.addEventListener('input', (e) => {
+            toneLevel = parseInt(e.target.value, 10);
+            updateToneLabel();
+        });
+
+        function updateToneLabel() {
+            toneLabel.textContent = toneConfigs[currentMode][toneLevel];
+        }
+
+        // --- Mode Switching ---
+        function setMode(mode) {
+            currentMode = mode;
+            
+            // Update tab button styles
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'dark:text-slate-400');
+            });
+            const activeBtn = document.getElementById(`mode-${mode}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-white', 'dark:bg-slate-800', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-sm');
+                activeBtn.classList.remove('text-slate-600', 'dark:text-slate-400');
+            }
+
+            // Update Badges & Placeholders
+            if (mode === 'gibberish_to_blunt') {
+                inputBadge.textContent = 'CORPORATE GIBBERISH';
+                inputBadge.className = 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300';
+                outputBadge.textContent = 'BLUNT ENGLISH';
+                outputBadge.className = 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300';
+                inputText.placeholder = 'Paste buzzword-heavy corporate emails, memos, or Slack pings here...';
+            } else if (mode === 'blunt_to_gibberish') {
+                inputBadge.textContent = 'BLUNT ENGLISH';
+                inputBadge.className = 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300';
+                outputBadge.textContent = 'CORPORATE GIBBERISH';
+                outputBadge.className = 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300';
+                inputText.placeholder = 'Type what you actually want to say (e.g., "This deadline is impossible and nobody knows what they are doing")...';
+            } else if (mode === 'passive_aggressive') {
+                inputBadge.textContent = 'RAW THOUGHT / MESSAGE';
+                inputBadge.className = 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
+                outputBadge.textContent = 'PASSIVE-AGGRESSIVE EXEC';
+                outputBadge.className = 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300';
+                inputText.placeholder = 'Type your honest frustration to convert it into a smiling, passive-aggressive corporate email...';
+            }
+
+            updateToneLabel();
+        }
+
+        // --- Swap Button ---
+        function swapLanguages() {
+            const swapBtn = document.getElementById('swapBtn');
+            swapBtn.classList.add('animate-spin-once');
+            setTimeout(() => swapBtn.classList.remove('animate-spin-once'), 400);
+
+            if (currentMode === 'gibberish_to_blunt') {
+                setMode('blunt_to_gibberish');
+            } else {
+                setMode('gibberish_to_blunt');
+            }
+
+            // Swap text contents if output exists
+            const currentOut = outputText.textContent.trim();
+            if (currentOut) {
+                inputText.value = currentOut;
+                charCount.textContent = `${inputText.value.length} chars`;
+                handleTranslate();
+            }
+        }
+
+        // --- Bounce Output back to Input ---
+        function useOutputAsInput() {
+            const currentOut = outputText.textContent.trim();
+            if (!currentOut) return;
+            inputText.value = currentOut;
+            charCount.textContent = `${inputText.value.length} chars`;
+            showToast('Output moved to input box!');
+        }
+
+        // --- Load Preset ---
+        function loadPreset(key) {
+            const preset = presets[key];
+            if (!preset) return;
+            
+            setMode(preset.mode);
+            inputText.value = preset.input;
+            charCount.textContent = `${preset.input.length} chars`;
+            outputText.textContent = preset.output;
+            updateMeter(preset.score, preset.verdict, preset.triggers, preset.mode);
+        }
+
+        // --- Clear Input ---
+        function clearInput() {
+            inputText.value = '';
+            charCount.textContent = '0 chars';
+            inputText.focus();
+        }
+
+        // --- Copy Output ---
+        function copyOutput() {
+            const text = outputText.textContent.trim();
+            if (!text) {
+                showToast('Nothing to copy yet!');
+                return;
+            }
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = text;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Copied translation to clipboard!');
+            } catch (err) {
+                showToast('Failed to copy text.');
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        // --- Toast Helper ---
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // --- Update BS / Bluntness Meter ---
+        function updateMeter(score, verdict, triggers, mode) {
+            const clampedScore = Math.max(5, Math.min(100, score || 75));
+            
+            if (mode === 'gibberish_to_blunt') {
+                meterTitle.textContent = '📊 Corporate BS Density Detected';
+                meterBar.className = 'h-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 rounded-full transition-all duration-700 ease-out';
+            } else if (mode === 'blunt_to_gibberish') {
+                meterTitle.textContent = '👔 Generated Buzzword Saturation';
+                meterBar.className = 'h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-600 rounded-full transition-all duration-700 ease-out';
+            } else {
+                meterTitle.textContent = '🙂 Passive-Aggression Toxicity Level';
+                meterBar.className = 'h-full bg-gradient-to-r from-amber-400 via-rose-500 to-red-600 rounded-full transition-all duration-700 ease-out';
+            }
+
+            meterScoreLabel.textContent = verdict || `${clampedScore}%`;
+            meterBar.style.width = `${clampedScore}%`;
+
+            // Render triggers
+            detectedTriggers.innerHTML = '';
+            if (Array.isArray(triggers) && triggers.length > 0) {
+                const prefix = document.createElement('span');
+                prefix.className = 'text-[11px] font-medium text-slate-400 mr-1';
+                prefix.textContent = mode === 'gibberish_to_blunt' ? 'Jargon flagged:' : 'Key phrases:';
+                detectedTriggers.appendChild(prefix);
+
+                triggers.slice(0, 6).forEach(phrase => {
+                    const chip = document.createElement('span');
+                    chip.className = 'px-2 py-0.5 text-[11px] font-mono rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300/50 dark:border-slate-700';
+                    chip.textContent = `"${phrase}"`;
+                    detectedTriggers.appendChild(chip);
+                });
+            }
+        }
+
+        // --- Gemini API Call with Exponential Backoff ---
+        async function fetchWithBackoff(url, payload, maxRetries = 4) {
+            let delay = 1000;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (err) {
+                    if (attempt === maxRetries) throw err;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        async function handleTranslate() {
+            const text = inputText.value.trim();
+            if (!text) {
+                showToast('Please enter or select some text first!');
+                inputText.focus();
+                return;
+            }
+
+            // UI Loading State
+            const loadingMessages = [
+                "Decompressing corporate buzzwords...",
+                "Stripping away middle-management fluff...",
+                "Calculating synergy-to-reality ratio...",
+                "Translating 'circle back' into actual human speech..."
+            ];
+            loadingText.textContent = loadingMessages[Math.floor(Math.random() * loadingMessages.length)];
+            loadingOverlay.classList.remove('hidden');
+
+            const intensityDesc = toneConfigs[currentMode][toneLevel];
+
+            let systemInstruction = "";
+            if (currentMode === 'gibberish_to_blunt') {
+                systemInstruction = `You are a cynical, razor-sharp corporate translator who converts corporate jargon, buzzwords, and executive speak into plain, blunt, brutally honest English.
+Intensity level: "${intensityDesc}" (1 = politely direct, 2 = brutally honest, 3 = zero-filter savage truth).
+Preserve the structure (paragraphs/bullet points) of the original text, stripping away all euphemisms to reveal what they actually mean. Keep it punchy, witty, and accurate.`;
+            } else if (currentMode === 'blunt_to_gibberish') {
+                systemInstruction = `You are an elite corporate communications VP who converts blunt, honest, or frustrated workplace statements into polished, buzzword-heavy corporate gibberish.
+Intensity level: "${intensityDesc}" (1 = middle-manager polite, 2 = VP buzzword salad, 3 = absurd C-suite keynote delusion).
+Use terms like "synergize", "north star", "bandwidth", "circle back", "double-click", "paradigm shift", "value-add", "ownership mindset", etc., while keeping the core message intact.`;
+            } else {
+                systemInstruction = `You are an expert in passive-aggressive corporate email etiquette. Convert the user's blunt or frustrated thought into a painfully polite, smiling, corporate passive-aggressive email or Slack message.
+Intensity level: "${intensityDesc}" (1 = subtle side-eye, 2 = classic 'per my last email', 3 = weaponized HR smile with exclamation marks and 'Warmly,').
+Make it sound completely professional on the surface while subtly twisting the knife.`;
+            }
+
+            const apiKey = ""; // Canvas provides the key automatically at runtime
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: text }] }],
+                systemInstruction: {
+                    parts: [{ text: systemInstruction }]
+                },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            translation: {
+                                type: "STRING",
+                                description: "The translated text matching the requested mode and intensity."
+                            },
+                            score: {
+                                type: "INTEGER",
+                                description: "A score from 1 to 100 representing the Corporate BS level (for gibberish->blunt), Buzzword Saturation (for blunt->gibberish), or Passive-Aggression Toxicity (for passive-aggressive mode)."
+                            },
+                            verdict: {
+                                type: "STRING",
+                                description: "A short, funny 2-4 word label with the percentage, e.g., '92% — Pure Buzzword Salad' or '85% — Weaponized Politeness'."
+                            },
+                            triggers: {
+                                type: "ARRAY",
+                                items: { type: "STRING" },
+                                description: "Up to 5 short buzzwords or passive-aggressive phrases extracted from the input or generated output."
+                            }
+                        },
+                        required: ["translation", "score", "verdict", "triggers"]
+                    }
+                }
+            };
+
+            try {
+                const result = await fetchWithBackoff(apiUrl, payload);
+                const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                
+                if (rawJson) {
+                    const parsed = JSON.parse(rawJson);
+                    outputText.textContent = parsed.translation;
+                    updateMeter(parsed.score, parsed.verdict, parsed.triggers, currentMode);
+                } else {
+                    throw new Error("Empty response from Gemini");
+                }
+            } catch (error) {
+                outputText.textContent = "Oops—looks like our servers hit a bandwidth bottleneck while circling back on that request. Please try clicking Translate again!";
+                showToast('Translation hiccup. Try again!');
+            } finally {
+                loadingOverlay.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

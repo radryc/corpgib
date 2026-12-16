@@ -1,0 +1,99 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import {
+  clearStoredKeys,
+  getDefaultSettings,
+  isProviderConfigured,
+  KEYS_STORAGE_KEY,
+  loadSettings,
+  saveSettings,
+} from '../services/storage';
+
+describe('storage service', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+  });
+
+  it('defaults rememberKeys to false and stores keys in sessionStorage by default', () => {
+    const defaults = getDefaultSettings();
+    expect(defaults.rememberKeys).toBe(false);
+
+    defaults.provider = 'openai';
+    defaults.apiKeys.openai = 'sk-default-session';
+    saveSettings(defaults);
+
+    expect(localStorage.getItem(KEYS_STORAGE_KEY)).toBeNull();
+    expect(sessionStorage.getItem(KEYS_STORAGE_KEY)).toContain(
+      'sk-default-session'
+    );
+
+    const loaded = loadSettings();
+    expect(loaded.rememberKeys).toBe(false);
+    expect(loaded.apiKeys.openai).toBe('sk-default-session');
+  });
+
+  it('persists provider, models, and per-provider API keys in localStorage when rememberKeys is true', () => {
+    const settings = getDefaultSettings();
+    settings.provider = 'anthropic';
+    settings.models.anthropic = 'claude-3-7-sonnet-latest';
+    settings.apiKeys.gemini = 'gem-123';
+    settings.apiKeys.anthropic = 'ant-456';
+    settings.rememberKeys = true;
+
+    saveSettings(settings);
+
+    expect(localStorage.getItem(KEYS_STORAGE_KEY)).toContain('ant-456');
+    expect(sessionStorage.getItem(KEYS_STORAGE_KEY)).toBeNull();
+
+    const loaded = loadSettings();
+    expect(loaded.provider).toBe('anthropic');
+    expect(loaded.models.anthropic).toBe('claude-3-7-sonnet-latest');
+    expect(loaded.apiKeys.gemini).toBe('gem-123');
+    expect(loaded.apiKeys.anthropic).toBe('ant-456');
+  });
+
+  it('moves keys to sessionStorage and removes them from localStorage when rememberKeys is false', () => {
+    const settings = getDefaultSettings();
+    settings.provider = 'openai';
+    settings.apiKeys.openai = 'sk-persisted';
+    settings.rememberKeys = true;
+    saveSettings(settings);
+
+    expect(localStorage.getItem(KEYS_STORAGE_KEY)).not.toBeNull();
+
+    settings.rememberKeys = false;
+    settings.apiKeys.openai = 'sk-session-only';
+    saveSettings(settings);
+
+    expect(localStorage.getItem(KEYS_STORAGE_KEY)).toBeNull();
+    expect(sessionStorage.getItem(KEYS_STORAGE_KEY)).toContain('sk-session-only');
+
+    const loaded = loadSettings();
+    expect(loaded.rememberKeys).toBe(false);
+    expect(loaded.apiKeys.openai).toBe('sk-session-only');
+  });
+
+  it('clearStoredKeys removes keys from both localStorage and sessionStorage', () => {
+    localStorage.setItem(KEYS_STORAGE_KEY, '{"openai":"a"}');
+    sessionStorage.setItem(KEYS_STORAGE_KEY, '{"gemini":"b"}');
+    clearStoredKeys();
+
+    expect(localStorage.getItem(KEYS_STORAGE_KEY)).toBeNull();
+    expect(sessionStorage.getItem(KEYS_STORAGE_KEY)).toBeNull();
+  });
+
+  it('isProviderConfigured checks key presence for hosted providers and baseUrl for custom', () => {
+    const settings = getDefaultSettings();
+    settings.provider = 'openai';
+    settings.apiKeys.openai = '';
+    expect(isProviderConfigured(settings)).toBe(false);
+
+    settings.apiKeys.openai = 'sk-123';
+    expect(isProviderConfigured(settings)).toBe(true);
+
+    settings.provider = 'custom';
+    settings.apiKeys.custom = '';
+    settings.customBaseUrl = 'http://localhost:11434/v1';
+    expect(isProviderConfigured(settings)).toBe(true);
+  });
+});

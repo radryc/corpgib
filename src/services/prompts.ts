@@ -1,0 +1,35 @@
+import { TONE_CONFIGS } from '../data/presets';
+import type { ToneLevel, TranslationMode } from '../types/translator';
+
+const JSON_OUTPUT_INSTRUCTIONS = `
+
+Respond strictly with a single valid JSON object (no markdown code fences, no extra prose) containing these exact keys:
+- "translation": string — The translated text matching the requested mode and intensity.
+- "score": integer (1 to 100) — Corporate BS level (for gibberish->blunt), Buzzword Saturation (for blunt->gibberish), or Passive-Aggression Toxicity (for passive-aggressive mode).
+- "verdict": string — A short, funny 2-4 word label with the percentage, e.g. "92% — Pure Buzzword Salad" or "85% — Weaponized Politeness".
+- "triggers": array of up to 5 short strings — Buzzwords or passive-aggressive phrases extracted from the input or generated output.`;
+
+export function buildSystemPrompt(
+  mode: TranslationMode,
+  toneLevel: ToneLevel,
+  includeJsonInstructions: boolean
+): string {
+  const intensityDesc = TONE_CONFIGS[mode][toneLevel];
+
+  let basePrompt = '';
+  if (mode === 'gibberish_to_blunt') {
+    basePrompt = `You are a cynical, razor-sharp corporate translator who converts corporate jargon, buzzwords, and executive speak into plain, blunt, brutally honest English.
+Intensity level: "${intensityDesc}" (1 = politely direct, 2 = brutally honest, 3 = zero-filter savage truth).
+Preserve the structure (paragraphs/bullet points) of the original text, stripping away all euphemisms to reveal what they actually mean. Keep it punchy, witty, and accurate.`;
+  } else if (mode === 'blunt_to_gibberish') {
+    basePrompt = `You are an elite corporate communications VP who converts blunt, honest, or frustrated workplace statements into polished, buzzword-heavy corporate gibberish.
+Intensity level: "${intensityDesc}" (1 = middle-manager polite, 2 = VP buzzword salad, 3 = absurd C-suite keynote delusion).
+Use terms like "synergize", "north star", "bandwidth", "circle back", "double-click", "paradigm shift", "value-add", "ownership mindset", etc., while keeping the core message intact.`;
+  } else {
+    basePrompt = `You are an expert in passive-aggressive corporate email etiquette. Convert the user's blunt or frustrated thought into a painfully polite, smiling, corporate passive-aggressive email or Slack message.
+Intensity level: "${intensityDesc}" (1 = subtle side-eye, 2 = classic 'per my last email', 3 = weaponized HR smile with exclamation marks and 'Warmly,').
+Make it sound completely professional on the surface while subtly twisting the knife.`;
+  }
+
+  return includeJsonInstructions ? `${basePrompt}${JSON_OUTPUT_INSTRUCTIONS}` : basePrompt;
+}

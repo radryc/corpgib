@@ -1,0 +1,65 @@
+# SynergyTranslate™ — Corporate Gibberish ↔ Blunt English AI
+
+A modern React + TypeScript + Vite + Tailwind CSS application refactored from `corporate_gibberish_translator.html`, preserving its clean UI while adding full **Bring-Your-Own-Key (BYOK)** support for multiple AI providers and models.
+
+**Live GitHub Pages App:** <https://radryc.github.io/corpgib/>
+
+## Features
+
+- **Three Translation Modes**:
+  - `👔 Gibberish → 🪓 Blunt`: Decompresses corporate buzzwords into plain, brutally honest English.
+  - `🪓 Blunt → 👔 Gibberish`: Transforms direct thoughts into polished executive buzzword salad.
+  - `🙂 Passive-Aggressive Exec`: Converts raw frustration into smiling, "per my last email" corporate etiquette.
+- **Tone Intensity Slider (1–3)**: Adjusts output from *Politely Direct* to *Zero-Filter Savage* (and mode-specific equivalents).
+- **Quick Scenarios**: 5 built-in corporate presets (Q4 Product Delivery, Friday Slack Ping, Do More With Less, "Per My Last Email", "Right-Sizing" Memo).
+- **BS / Bluntness Meter**: Displays a percentage score, humorous verdict, and flagged buzzword/phrase chips.
+- **Multi-Provider AI Settings Modal**:
+  - Switch providers, pick from recommended models or enter a custom model ID, set API keys (with show/hide & clear), and test the connection directly from the browser.
+  - Choose whether keys persist across browser restarts (`localStorage`) or stay only for the current session (`sessionStorage`).
+- **Dark Mode**: Automatic system preference detection + manual toggle persisted in `localStorage`.
+
+## Supported AI Providers
+
+| Provider | Default Model | Endpoint / Notes |
+| --- | --- | --- |
+| **Google Gemini** | `gemini-2.5-flash` | Native `responseSchema` structured JSON |
+| **OpenAI** | `gpt-4o-mini` | Chat Completions (`json_object` mode) |
+| **Anthropic Claude** | `claude-sonnet-4-20250514` | Messages API (`anthropic-dangerous-direct-browser-access`) |
+| **OpenRouter** | `google/gemini-2.5-flash` | OpenAI-compatible gateway |
+| **Groq** | `llama-3.3-70b-versatile` | Fast Llama / open-weight inference |
+| **Custom / Local** | `llama3.2` | Any OpenAI-compatible URL (e.g., Ollama `http://localhost:11434/v1`) |
+
+## Quickstart
+
+```bash
+npm install
+npm run dev
+```
+
+Run checks, security verification, and production build:
+
+```bash
+npm run typecheck
+npm test
+npm run build
+npm run verify:security
+```
+
+## Security & Verifiable BYOK Guarantees
+
+- **Zero-Backend Static Hosting**: Hosted purely as static files on GitHub Pages. Neither the host nor the repository owner proxies prompts or pays for user tokens.
+- **Zero Production Env-Key Leakage**: `VITE_*_API_KEY` env variables are only read in `import.meta.env.DEV` and never bundled into `dist/`.
+- **Strict Build-Time CSP**: `dist/index.html` enforces a Content Security Policy (`script-src 'self'`, `font-src 'self'`, `object-src 'none'`) that blocks outbound requests to any domain except the official AI provider APIs (`generativelanguage.googleapis.com`, `api.openai.com`, `api.anthropic.com`, `openrouter.ai`, `api.groq.com`) and `localhost` / `127.0.0.1`.
+- **Self-Hosted Fonts & Zero Trackers**: Uses `@fontsource/inter` and `@fontsource/jetbrains-mono` with no external CDNs, analytics, or inline `<script>` tags.
+- **Ephemeral Keys by Default**: API keys default to `sessionStorage` (cleared when closing the tab) unless the user explicitly opts into `localStorage`.
+- **Automated Verification & Provenance**: Every CI build runs `npm run verify:security` ([scripts/verify-build.mjs](scripts/verify-build.mjs)) and generates signed GitHub Artifact Attestations (`actions/attest-build-provenance`).
+
+## Optional Environment Defaults
+
+Copy `.env.example` to `.env.local` if you want default provider/key values preloaded in development:
+
+```bash
+cp .env.example .env.local
+```
+
+> **Security & Privacy Note (BYOK)**: This is a client-side application. Any API keys configured in `.env.local` (prefixed with `VITE_`) or entered in the AI Settings modal are sent directly from your browser to the chosen AI provider. Do not commit `.env.local` or deploy a static build containing private API keys.
