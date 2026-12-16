@@ -35,7 +35,7 @@ describe('aiClient', () => {
 
     const settings = getDefaultSettings();
     settings.provider = 'gemini';
-    settings.models.gemini = 'gemini-2.5-flash';
+    settings.models.gemini = 'gemini-3.5-flash-lite';
     settings.apiKeys.gemini = 'test-gemini-key';
 
     const res = await translateText(
@@ -50,7 +50,7 @@ describe('aiClient', () => {
 
     const [url, init] = mockFetch.mock.calls[0];
     expect(url).toBe(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent'
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent'
     );
     expect((init.headers as Record<string, string>)['x-goog-api-key']).toBe(
       'test-gemini-key'
@@ -234,6 +234,87 @@ describe('aiClient', () => {
     const body = JSON.parse(init.body as string);
     expect(body.model).toBe('big-pickle');
     expect(body.response_format).toBeUndefined();
+  });
+
+  it('sends DeepSeek requests to https://api.deepseek.com/chat/completions with json_object for deepseek-chat and without for deepseek-reasoner', async () => {
+    const mockFetch = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            choices: [
+              {
+                message: {
+                  content: JSON.stringify({
+                    translation: 'Skip the meeting.',
+                    score: 82,
+                    verdict: '82% — Meeting Bloat',
+                    triggers: ['touch base'],
+                  }),
+                },
+              },
+            ],
+          }),
+          { status: 200 }
+        )
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            choices: [
+              {
+                message: {
+                  content: JSON.stringify({
+                    translation: 'No more meetings.',
+                    score: 90,
+                    verdict: '90% — Pure Fluff',
+                    triggers: ['sync'],
+                  }),
+                },
+              },
+            ],
+          }),
+          { status: 200 }
+        )
+      );
+    vi.stubGlobal('fetch', mockFetch);
+
+    const settings = getDefaultSettings();
+    settings.provider = 'deepseek';
+    settings.models.deepseek = 'deepseek-chat';
+    settings.apiKeys.deepseek = 'sk-deepseek-test';
+
+    const chatRes = await translateText(
+      'Let us touch base.',
+      'gibberish_to_blunt',
+      3,
+      settings
+    );
+    expect(chatRes.translation).toBe('Skip the meeting.');
+
+    const [chatUrl, chatInit] = mockFetch.mock.calls[0];
+    expect(chatUrl).toBe('https://api.deepseek.com/chat/completions');
+    expect((chatInit.headers as Record<string, string>).Authorization).toBe(
+      'Bearer sk-deepseek-test'
+    );
+    expect(JSON.parse(chatInit.body as string).response_format).toEqual({
+      type: 'json_object',
+    });
+
+    settings.models.deepseek = 'deepseek-reasoner';
+    const reasonerRes = await translateText(
+      'Sync later.',
+      'gibberish_to_blunt',
+      3,
+      settings
+    );
+    expect(reasonerRes.translation).toBe('No more meetings.');
+
+    const [reasonerUrl, reasonerInit] = mockFetch.mock.calls[1];
+    expect(reasonerUrl).toBe('https://api.deepseek.com/chat/completions');
+    expect(
+      JSON.parse(reasonerInit.body as string).response_format
+    ).toBeUndefined();
   });
 
   it('fails immediately without retrying on 401 authentication errors', async () => {

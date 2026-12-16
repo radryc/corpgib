@@ -236,6 +236,8 @@ async function callOpenAICompatible(
   let baseUrl = '';
   if (settings.provider === 'openai') {
     baseUrl = 'https://api.openai.com/v1';
+  } else if (settings.provider === 'deepseek') {
+    baseUrl = 'https://api.deepseek.com';
   } else if (settings.provider === 'openrouter') {
     baseUrl = 'https://openrouter.ai/api/v1';
   } else if (settings.provider === 'opencode') {
@@ -271,7 +273,10 @@ async function callOpenAICompatible(
     ],
   };
 
-  if (settings.provider === 'openai') {
+  if (
+    settings.provider === 'openai' ||
+    (settings.provider === 'deepseek' && model === 'deepseek-chat')
+  ) {
     body.response_format = { type: 'json_object' };
   }
 

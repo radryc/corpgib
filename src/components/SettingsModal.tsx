@@ -270,7 +270,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               />
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 Appends <code className="font-mono">/chat/completions</code>{' '}
-                automatically (e.g., <code className="font-mono">http://localhost:11434/v1</code> for Ollama). The hosted CSP allows local endpoints (<code className="font-mono">http://localhost:*</code> / <code className="font-mono">http://127.0.0.1:*</code>) while locking remote requests to the 5 official AI providers.
+                automatically (e.g., <code className="font-mono">http://localhost:11434/v1</code> for Ollama). The hosted CSP allows local endpoints (<code className="font-mono">http://localhost:*</code> / <code className="font-mono">http://127.0.0.1:*</code>) while locking remote requests to the 6 official AI providers.
               </p>
             </div>
           )}

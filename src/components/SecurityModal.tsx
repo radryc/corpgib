@@ -10,6 +10,7 @@ const ALLOWED_CONNECT_DOMAINS = [
   'generativelanguage.googleapis.com (Google Gemini)',
   'api.openai.com (OpenAI)',
   'api.anthropic.com (Anthropic Claude)',
+  'api.deepseek.com (DeepSeek)',
   'openrouter.ai (OpenRouter)',
   'opencode.ai (OpenCode Zen)',
   'localhost / 127.0.0.1 (Local Ollama / LM Studio)',

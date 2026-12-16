@@ -6,6 +6,7 @@ import {
   KEYS_STORAGE_KEY,
   loadSettings,
   saveSettings,
+  SETTINGS_STORAGE_KEY,
 } from '../services/storage';
 
 describe('storage service', () => {
@@ -95,5 +96,18 @@ describe('storage service', () => {
     settings.apiKeys.custom = '';
     settings.customBaseUrl = 'http://localhost:11434/v1';
     expect(isProviderConfigured(settings)).toBe(true);
+  });
+
+  it('auto-migrates deprecated gemini-2.5-flash in saved settings to gemini-3.5-flash-lite', () => {
+    localStorage.setItem(
+      SETTINGS_STORAGE_KEY,
+      JSON.stringify({
+        provider: 'gemini',
+        models: { gemini: 'gemini-2.5-flash' },
+      })
+    );
+
+    const loaded = loadSettings();
+    expect(loaded.models.gemini).toBe('gemini-3.5-flash-lite');
   });
 });

@@ -24,6 +24,7 @@ function buildEnvKeys(): Record<ProviderId, string> {
       gemini: '',
       openai: '',
       anthropic: '',
+      deepseek: '',
       openrouter: '',
       opencode: '',
       custom: '',
@@ -34,6 +35,7 @@ function buildEnvKeys(): Record<ProviderId, string> {
     gemini: env.VITE_GEMINI_API_KEY?.trim() || '',
     openai: env.VITE_OPENAI_API_KEY?.trim() || '',
     anthropic: env.VITE_ANTHROPIC_API_KEY?.trim() || '',
+    deepseek: env.VITE_DEEPSEEK_API_KEY?.trim() || '',
     openrouter: env.VITE_OPENROUTER_API_KEY?.trim() || '',
     opencode: env.VITE_OPENCODE_API_KEY?.trim() || '',
     custom: env.VITE_CUSTOM_API_KEY?.trim() || '',
@@ -115,6 +117,14 @@ export function loadSettings(): AISettings {
       : defaults.rememberKeys;
 
   const models = mergeRecord(defaults.models, storedConfig?.models);
+  const DEPRECATED_GEMINI_MODELS = new Set([
+    'gemini-2.5-flash',
+    'gemini-2.5-pro',
+    'gemini-2.0-flash',
+  ]);
+  if (DEPRECATED_GEMINI_MODELS.has(models.gemini)) {
+    models.gemini = PROVIDERS.gemini.defaultModel;
+  }
 
   const customBaseUrl =
     typeof storedConfig?.customBaseUrl === 'string' && storedConfig.customBaseUrl.trim()

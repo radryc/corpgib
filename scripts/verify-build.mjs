@@ -27,6 +27,7 @@ const requiredCspSnippets = [
   'https://generativelanguage.googleapis.com',
   'https://api.openai.com',
   'https://api.anthropic.com',
+  'https://api.deepseek.com',
   'https://openrouter.ai',
   'https://opencode.ai',
 ];

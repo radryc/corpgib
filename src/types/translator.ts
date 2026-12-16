@@ -28,6 +28,7 @@ export type ProviderId =
   | 'gemini'
   | 'openai'
   | 'anthropic'
+  | 'deepseek'
   | 'openrouter'
   | 'opencode'
   | 'custom';
