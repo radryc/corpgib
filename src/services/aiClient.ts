@@ -262,7 +262,7 @@ async function callOpenAICompatible(
     if (typeof window !== 'undefined' && window.location?.origin) {
       headers['HTTP-Referer'] = window.location.origin;
     }
-    headers['X-Title'] = 'CircleBack360';
+    headers['X-Title'] = 'CircleBack';
   }
 
   const body: Record<string, unknown> = {
