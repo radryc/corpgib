@@ -12,7 +12,7 @@ describe('App', () => {
   it('renders initial Boring Meeting Summary preset in Blunt -> Gibberish mode with level 3/5 intensity', () => {
     render(<App />);
 
-    expect(screen.getByText(/SynergyTranslate/i)).toBeInTheDocument();
+    expect(screen.getByText(/CircleBack360/i)).toBeInTheDocument();
     expect(screen.getByText('NoBS v0.01')).toBeInTheDocument();
     expect(document.getElementById('inputBadge')).toHaveTextContent(
       'BLUNT ENGLISH'

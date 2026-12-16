@@ -33,7 +33,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <span className="font-extrabold text-lg tracking-tight truncate">
-                SynergyTranslate
+                CircleBack360
                 <sup className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
                   TM
                 </sup>
